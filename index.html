@@ -147,7 +147,6 @@
   <div class="hero">
     <div class="hrow1"><img class="logo" id="logo" alt="CBPS" src="logo.png"><div class="co">Coastal Bend Power Services<small>Employee Training Record</small></div></div>
     <div class="name" id="name"></div>
-    <div class="chips" id="chips"></div>
     <div class="tools">
       <button class="ic" type="button" title="Show my QR code" aria-label="Show my QR code" onclick="showQR(true)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR</button>
       <button class="ic" type="button" title="View wallet card" aria-label="View wallet card" onclick="showCard()"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.5-2 2.5-2s1.9.5 2.5 2M13.5 10h5M13.5 13.5h4"/></svg>Card</button>
@@ -199,7 +198,7 @@
       <div class="wc wc-b">
         <div class="h">Certifications on file</div>
         <table id="wtable"></table>
-        <div class="ft"><span style="color:#15803d">●</span> Current &nbsp;<span style="color:#d97706">●</span> Expiring &nbsp;<span style="color:#b91c1c">●</span> Expired &nbsp;<span style="color:#1d4ed8">●</span> No expiration · HSI data as of <span id="wasof"></span></div>
+        <div class="ft">HSI data as of <span id="wasof"></span></div>
       </div>
     </div>
     <div class="wc-note">Cut along the dashed outline, fold on the center line, and laminate if you like. Print at 100% / Actual size.</div>
@@ -230,9 +229,6 @@ function render(DATA){
   const exp = on.filter(p => !p.noExpiry).sort((a, b) => rank[a.status] - rank[b.status]), perm = on.filter(p => p.noExpiry);
   const off = DATA.priority.filter(p => p.status === 'none');
   const cnt = k => on.filter(p => kind(p) === k).length;
-  $('chips').innerHTML = ['current','expiring','expired','perm'].filter(cnt).map(k =>
-    '<span class="chip"><i style="background:' + ST[k].c + '"></i>' + cnt(k) + ' ' + ST[k].t.toLowerCase() + '</span>').join('')
-    || '<span class="chip">No priority certs on file yet</span>';
 
   const daysTo = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ''); if (!m) return null;
     const t = new Date(+m[3], +m[1] - 1, +m[2]), n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((t - n) / 86400000); };
