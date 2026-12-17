@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>CBPS Cert Card</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root{--navy0:#061226;--navy1:#0a2548;--blue-dark:#0b2a4e;--blue:#123f73;--elec:#009dff;--sky:#4aa8ef;
+        --text:#1f2933;--muted:#64748b;--border:#d8e0ea;--blue-soft:#eaf2fb;
+        --ok:#1f7a4d;--okbg:rgba(31,138,88,.12);--warn:#b86b00;--warnbg:#fff3cd;--bad:#b42318;--badbg:#fff1f0;
+        --perm:#1b6fb5;--permbg:rgba(27,111,181,.12);--shadow:0 10px 28px rgba(15,23,42,.10)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+       background:#e6ebf2}
+  body:before{content:"";position:fixed;inset:0;z-index:-1;background:url("bg.jpg") center/cover no-repeat}
+  .wrap{max-width:980px;margin:0 auto;padding:16px 14px 24px}
+  .hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;color:#fff;
+        background:radial-gradient(circle at 100% 0%,rgba(0,157,255,.32),transparent 45%),linear-gradient(135deg,rgba(5,16,34,.98),rgba(10,38,72,.95));
+        border:1px solid rgba(0,157,255,.30);box-shadow:0 22px 48px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.10)}
+  .hrow1{display:flex;align-items:center;gap:14px}
+  .tools{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+  .ic{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:7px 0 5px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:10px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+  .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ic:hover,.ic.on{background:rgba(0,157,255,.22);border-color:rgba(0,157,255,.55)}
+  @media(max-width:560px){.tools{position:static;margin-top:14px;justify-content:flex-end}.ic{width:auto;flex:1}}
+  .hero img.logo{width:64px;height:64px;filter:drop-shadow(0 0 10px rgba(0,157,255,.65))}
+  .co{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+  .co small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+  .name{font-size:28px;font-weight:900;margin-top:16px;line-height:1.1}
+  .name:after{content:"";display:block;width:170px;height:3px;margin-top:.5rem;border-radius:999px;background:linear-gradient(90deg,var(--elec),transparent)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18)}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;box-shadow:0 0 6px currentColor}
+  .panel{margin-top:14px;background:rgba(255,255,255,.88);border:1px solid rgba(216,224,234,.72);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(8px);overflow:hidden}
+  h3{font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-dark);margin:16px 16px 8px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 12px 8px}
+  .row{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-top:4px solid var(--ok);border-radius:16px;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+  .rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .exp{font-size:15px;font-weight:800;color:var(--text)}
+  .exp small{display:block;font-size:12px;font-weight:700;color:var(--warn);margin-top:1px}
+  .row.expired .exp small{color:var(--bad)}
+  .row.expiring{border-top-color:#e59a1a;background:linear-gradient(180deg,#fffaf0,#fff 60%)} .row.expired{border-top-color:var(--bad);background:linear-gradient(180deg,#fff5f4,#fff 60%)}
+  .row.perm{border-top-color:var(--perm);background:linear-gradient(180deg,var(--blue-soft),#fff 70%)}
+  .main{flex:1;min-width:0}
+  .cert{font-weight:900;font-size:16px;color:var(--blue-dark)}
+  .meta{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .src{font-size:11.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .badge{font-size:10.5px;font-weight:950;text-transform:uppercase;letter-spacing:.075em;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)} .b-bad{background:var(--badbg);color:var(--bad)} .b-perm{background:var(--permbg);color:var(--perm)}
+  .none{margin:6px 16px 14px;font-size:12.5px;color:var(--muted)}
+  .none .pill{display:inline-block;margin:4px 4px 0 0;padding:3px 9px;border-radius:999px;border:1px dashed rgba(18,63,115,.28);color:var(--muted);font-weight:700}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .actions .wide{grid-column:1/-1}
+  @media(min-width:760px){.actions{grid-template-columns:2fr 1fr 1fr 1fr}.actions .wide{grid-column:auto}}
+  .qrm{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(6,18,38,.72);padding:20px}
+  .qrm.open{display:flex}
+  .qrbox{background:#fff;border-radius:22px;padding:22px;text-align:center;max-width:340px;width:100%;box-shadow:0 22px 48px rgba(0,0,0,.35)}
+  .qrbox img{width:240px;height:240px;image-rendering:pixelated}
+  .qrbox b{display:block;font-size:20px;font-weight:900;color:var(--blue-dark);margin-top:8px}
+  .row{cursor:pointer;transition:transform .12s,box-shadow .12s} .row:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.10)}
+  .dbox{text-align:left} .dbox h4{margin:0 0 8px;font-size:20px;font-weight:900;color:var(--blue-dark)}
+  .dl{margin:12px 0 16px;border-top:1px solid var(--border)} .dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px} .dl span{color:var(--muted)} .dl div{align-items:center} .qrbox.dbox .dl b{display:inline;margin:0;font-size:14px;font-weight:800;color:var(--text);text-align:right}
+  .ocard{position:relative;aspect-ratio:3.37/2.125;border-radius:14px;background:linear-gradient(180deg,#fff,#f3f6fa);border:1px solid var(--border);box-shadow:0 8px 20px rgba(15,23,42,.14);padding:4.5% 5%;display:flex;flex-direction:column;color:#111;overflow:hidden}
+  .oc-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .oc-org{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-dark);line-height:1.15}
+  .oc-org img{width:26px;height:26px}
+  .oc-num{font-size:17px;font-weight:600;letter-spacing:.02em}
+  .oc-num.none{font-size:11px;font-weight:700;color:var(--muted)}
+  .oc-ack{font-family:Georgia,serif;font-size:9.5px;text-align:center;margin-top:auto}
+  .oc-band{margin:3px -6% 0;padding:5px 4%;text-align:center;font-family:Georgia,serif;font-weight:700;font-size:15px;background:#f2b705}
+  .oc-band.o30{background:#f07f1a} .oc-band.gi{background:#1f8ad6;color:#fff}
+  .oc-to{font-family:Georgia,serif;font-size:10px;text-align:center;margin-top:7px}
+  .oc-name{font-size:17px;font-weight:900;text-align:center;text-transform:uppercase;border-bottom:1px solid #333;padding-bottom:2px;letter-spacing:.03em}
+  .oc-sig{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:11.5px;font-weight:700}
+  .oc-sig div{border-top:1px solid #333;padding-top:2px;flex:1} .oc-sig div:last-child{flex:0 0 38%}
+  .oc-sig small{display:block;font-family:Georgia,serif;font-weight:400;font-size:9px;color:#444}
+  .oc-note{font-size:11.5px;color:var(--muted);margin:10px 0 14px;text-align:center}
+  .qrbox.wide{max-width:420px}
+  .qrbox p{margin:6px 0 14px;color:var(--muted);font-size:13px}
+  .btn{min-height:48px;border-radius:999px;border:1px solid rgba(18,63,115,.22);background:#fff;color:var(--blue-dark);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,.06)}
+  .btn.primary{color:#fff;border-color:rgba(0,157,255,.35);background:linear-gradient(135deg,var(--navy0),var(--navy1));box-shadow:0 10px 24px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+  .hist{display:none;padding:6px 14px 10px}
+  .hist.open{display:block}
+  .search{width:100%;min-height:46px;font:inherit;font-size:15px;padding:0 16px;margin:8px 0 6px;border:1px solid rgba(0,157,255,.28);border-radius:999px;background:#fff;outline-color:var(--elec)}
+  .nores{display:none;color:var(--muted);font-size:14px;padding:10px 4px}
+  .hrow{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:14px}
+  .hrow:last-child{border-bottom:0}
+  .hdate{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tag{font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-dark);background:var(--blue-soft);border-radius:999px;padding:2px 7px;margin-left:6px}
+  .foot{font-size:12px;color:#475569;text-align:center;padding:14px 10px 4px;line-height:1.5}
+  .printonly{display:none}
+  .pbox{gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--border)}
+  .pbox p{margin:0;font-size:13px;line-height:1.4}
+
+  /* ---- Wallet card (3.5in x 2in, front + back, fold on the center line) ---- */
+  .msg{max-width:420px;margin:18vh auto 0;text-align:center;color:var(--blue-dark);font-weight:800;padding:0 20px}
+  .msg img{filter:drop-shadow(0 0 10px rgba(0,157,255,.55))}
+  #wallet{display:none}
+  .wc-sheet{display:flex;flex-direction:column;align-items:center;padding-top:.5in}
+  .wc-pair{display:flex;border:1px dashed #9ca3af}
+  .wc{width:3.5in;height:2in;overflow:hidden;position:relative;font-size:7pt;color:var(--text);background:#fff}
+  .wc + .wc{border-left:1px dashed #9ca3af}
+  .wc-f{color:#fff;background:radial-gradient(circle at 100% 0%,rgba(0,157,255,.35),transparent 50%),linear-gradient(135deg,#051022,#0a2648)}
+  .wc-f .top{display:flex;align-items:center;gap:7px;padding:9px 10px 0}
+  .wc-f .top img{width:.5in;height:.5in}
+  .wc-f .top b{font-size:7pt;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+  .wc-f .top b small{display:block;font-size:5.2pt;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+  .wc-f .n{position:absolute;left:10px;top:.78in;font-size:13pt;font-weight:900;line-height:1.1;max-width:2.4in}
+  .wc-f .ln{position:absolute;left:10px;top:1.1in;width:1.3in;height:2px;border-radius:2px;background:linear-gradient(90deg,#009dff,transparent)}
+  .wc-f .bot{position:absolute;left:10px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:flex-end}
+  .wc-f .bot p{margin:0;font-size:5.8pt;color:rgba(255,255,255,.85);line-height:1.4}
+  .wc-f .bot .qrw{background:#fff;padding:2px;border-radius:3px;line-height:0}
+  .wc-f .bot img{width:.66in;height:.66in;image-rendering:pixelated}
+  .wc-b{padding:7px 9px}
+  .wc-b .h{font-size:6pt;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-dark);border-bottom:1.5px solid #009dff;padding-bottom:2px;margin-bottom:2px}
+  .wc-b table{width:100%;border-collapse:collapse}
+  .wc-b td{padding:1.4px 0;font-size:6.4pt;border-bottom:1px solid #eef1f5;white-space:nowrap}
+  .wc-b td.c{font-weight:800;color:var(--blue-dark)}
+  .wc-b td.d{text-align:right;color:#334155}
+  .wc-b td.s{text-align:right;width:12px}
+  .wc-b .dot{display:inline-block;width:6px;height:6px;border-radius:50%}
+  .wc-b .ft{position:absolute;left:9px;right:9px;bottom:5px;font-size:5.2pt;color:var(--muted)}
+  .wc-note{font-size:9pt;color:#64748b;margin-top:10px;text-align:center}
+
+  @media print{
+    @page{size:letter;margin:.4in}
+    body{background:#fff} body:before{display:none} .wrap{padding:0} .panel,.hero{box-shadow:none}
+    .tools,.qrm{display:none!important} .row{cursor:auto} .hist{display:block} .search,.nores{display:none!important} .hrow{display:flex!important}
+    .printonly{display:flex}
+    .hero,.chip,.row,.badge,.wc-f,.dot,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .row{break-inside:avoid}
+    body.wallet .wrap{display:none} body.wallet #wallet{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="msg" id="msg"><img src="logo.png" alt="CBPS" width="72" height="72"><p id="msgtext">Loading your cert card…</p></div>
+<div class="wrap" id="app" style="display:none">
+  <div class="hero">
+    <div class="hrow1"><img class="logo" id="logo" alt="CBPS" src="logo.png"><div class="co">Coastal Bend Power Services<small>Employee Training Record</small></div></div>
+    <div class="name" id="name"></div>
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <button class="ic" type="button" title="Show my QR code" aria-label="Show my QR code" onclick="showQR(true)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR</button>
+      <button class="ic" type="button" title="Print wallet card" aria-label="Print wallet card" onclick="printWallet()"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.5-2 2.5-2s1.9.5 2.5 2M13.5 10h5M13.5 13.5h4"/></svg>Card</button>
+      <button class="ic" type="button" title="Print full record" aria-label="Print full record" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print</button>
+      <button class="ic" id="toggle" type="button" title="View all training" aria-label="View all training"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>All</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 id="h-exp">Certifications</h3>
+    <div class="list" id="grid"></div>
+    <h3 id="h-perm">Non-expiring credentials</h3>
+    <div class="list" id="perm"></div>
+    <div class="none" id="none"></div>
+  </div>
+  <div class="panel hist" id="histwrap">
+    <h3 id="h-all">All training</h3>
+    <input class="search" id="hq" type="search" placeholder="Search training…" autocomplete="off">
+    <div id="hist"></div>
+    <div class="nores" id="nores">No matching training.</div>
+  </div>
+  <div class="panel printonly pbox">
+    <div id="qr"></div>
+    <p><b>Printed <span class="printed"></span>.</b><br>Printed copies may be out of date.<br>Scan to verify current status.</p>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="qrm" id="detm" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="qrbox dbox"><div id="det"></div>
+  <button class="btn primary" type="button" style="width:100%" onclick="document.getElementById('detm').classList.remove('open')">Close</button></div>
+</div>
+<div class="qrm" id="qrm" onclick="if(event.target===this)showQR(false)">
+  <div class="qrbox"><div id="qrbig"></div><b id="qrname"></b><p>Scan to verify current training status.</p>
+  <button class="btn primary" type="button" style="width:100%" onclick="showQR(false)">Close</button></div>
+</div>
+
+<div id="wallet">
+  <div class="wc-sheet">
+    <div class="wc-pair">
+      <div class="wc wc-f">
+        <div class="top"><img alt="CBPS" id="wlogo"><b>Coastal Bend Power Services<small>Training Credentials</small></b></div>
+        <div class="n" id="wname"></div><div class="ln"></div>
+        <div class="bot"><p>Printed <span class="printed"></span><br>Printed copy may be out of date.<br><b>Scan to verify current status.</b></p><span class="qrw" id="wqr"></span></div>
+      </div>
+      <div class="wc wc-b">
+        <div class="h">Certifications on file</div>
+        <table id="wtable"></table>
+        <div class="ft"><span style="color:#15803d">●</span> Current &nbsp;<span style="color:#d97706">●</span> Expiring &nbsp;<span style="color:#b91c1c">●</span> Expired &nbsp;<span style="color:#1d4ed8">●</span> No expiration · HSI data as of <span id="wasof"></span></div>
+      </div>
+    </div>
+    <div class="wc-note">Cut along the dashed outline, fold on the center line, and laminate if you like. Print at 100% / Actual size.</div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+function render(DATA){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ST = {
+    current:  {t:'Current',       b:'b-ok',   c:'#15803d'},
+    expiring: {t:'Expiring soon', b:'b-warn', c:'#d97706'},
+    expired:  {t:'Expired',       b:'b-bad',  c:'#b91c1c'},
+    perm:     {t:'No expiration', b:'b-perm', c:'#1d4ed8'}
+  };
+  const kind = p => p.noExpiry ? 'perm' : p.status;
+
+  $('name').textContent = DATA.name;
+  $('wname').textContent = DATA.name;
+  $('wlogo').src = $('logo').src;
+  $('wasof').textContent = DATA.recordsAsOf || '';
+
+  const on = DATA.priority.filter(p => p.status !== 'none');
+  const rank = {expired:0, expiring:1, current:2};
+  const exp = on.filter(p => !p.noExpiry).sort((a, b) => rank[a.status] - rank[b.status]), perm = on.filter(p => p.noExpiry);
+  const off = DATA.priority.filter(p => p.status === 'none');
+  const cnt = k => on.filter(p => kind(p) === k).length;
+  $('chips').innerHTML = ['current','expiring','expired','perm'].filter(cnt).map(k =>
+    '<span class="chip"><i style="background:' + ST[k].c + '"></i>' + cnt(k) + ' ' + ST[k].t.toLowerCase() + '</span>').join('')
+    || '<span class="chip">No priority certs on file yet</span>';
+
+  const daysTo = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ''); if (!m) return null;
+    const t = new Date(+m[3], +m[1] - 1, +m[2]), n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((t - n) / 86400000); };
+  const row = p => {
+    const k = kind(p), s = ST[k], d = daysTo(p.expires);
+    let exp;
+    if (p.noExpiry) exp = 'Completed ' + esc(p.completed);
+    else if (k === 'expired') exp = 'Expired ' + esc(p.expires) + (d !== null ? '<small>' + (-d) + ' day' + (d === -1 ? '' : 's') + ' ago</small>' : '');
+    else exp = 'Expires ' + esc(p.expires) + (k === 'expiring' && d !== null ? '<small>in ' + d + ' day' + (d === 1 ? '' : 's') + '</small>' : '');
+    const src = p.manual ? esc(p.source) + (p.num ? ' · #' + esc(p.num) : '') : '';
+    return '<div class="row ' + k + '" data-c="' + esc(p.cert) + '" role="button" tabindex="0"><div class="rtop"><span class="cert">' + esc(p.cert) + '</span><span class="badge ' + s.b + '">' + s.t + '</span></div>' +
+      '<div class="exp">' + exp + '</div>' + (p.noExpiry ? '' : '<div class="meta">Completed ' + esc(p.completed) + '</div>') +
+      (src ? '<div class="src">' + src + '</div>' : '') + '</div>';
+  };
+  $('grid').innerHTML = exp.map(row).join('');
+  $('perm').innerHTML = perm.map(row).join('');
+  $('h-exp').style.display = exp.length ? '' : 'none';
+  $('h-perm').style.display = perm.length ? '' : 'none';
+  $('none').innerHTML = off.length ? 'Not on file:<br>' + off.map(p => '<span class="pill">' + esc(p.cert) + '</span>').join('') : '';
+
+  // Wallet card back: priority certs on file, expiring ones first, then non-expiring.
+  $('wtable').innerHTML = exp.concat(perm).map(p => {
+    const k = kind(p);
+    return '<tr><td class="c">' + esc(p.cert) + '</td><td class="d">' + (p.noExpiry ? 'Comp. ' + esc(p.completed) : 'Exp. ' + esc(p.expires)) +
+      '</td><td class="s"><span class="dot" style="background:' + ST[k].c + '"></span></td></tr>';
+  }).join('') || '<tr><td>No priority certs on file.</td></tr>';
+
+  $('hist').innerHTML = DATA.history.length ? DATA.history.map(h =>
+    '<div class="hrow"><span>' + esc(h.title) + (h.source === 'Manual' ? '<span class="tag">manual</span>' : '') +
+    '</span><span class="hdate">' + esc(h.date) + '</span></div>').join('')
+    : '<div class="hrow">No training records on file.</div>';
+  $('h-all').textContent = 'All training (' + DATA.history.length + ')';
+  const oshaCard = p => {
+    const ind = (/\(([^)]+)\)/.exec(p.source || '') || [, 'Construction'])[1], tr = (/Trainer (.+)$/.exec(p.source || '') || [, ''])[1];
+    const hrs = p.cert === 'OSHA 30' ? '30' : '10', gi = /general/i.test(ind);
+    return '<div class="ocard"><div class="oc-top"><div class="oc-org"><img src="logo.png" alt="">CBPS<br>Training Record</div>' +
+      (p.num ? '<div class="oc-num">' + esc(p.num) + '</div>' : '<div class="oc-num none">Certificate on file</div>') + '</div>' +
+      '<div class="oc-ack">Completed the OSHA Outreach Training Program:</div>' +
+      '<div class="oc-band' + (gi ? ' gi' : hrs === '30' ? ' o30' : '') + '">' + hrs + '-hour ' + esc(gi ? 'General Industry' : 'Construction') + ' Safety and Health</div>' +
+      '<div class="oc-to">Issued to:</div><div class="oc-name">' + esc(DATA.name) + '</div>' +
+      '<div class="oc-sig"><div>' + esc(tr) + '<small>Trainer Name</small></div><div>' + esc(p.completed) + '<small>Date of Issue</small></div></div></div>' +
+      '<p class="oc-note">CBPS copy of your OSHA record, not the official DOL card.' + (p.num ? '' : ' DOL card not on file with Safety.') + '</p>';
+  };
+  const detail = p => {
+    if (/^OSHA (10|30)$/.test(p.cert) && p.manual) { $('det').innerHTML = oshaCard(p); $('det').parentNode.classList.add('wide'); $('detm').classList.add('open'); return; }
+    $('det').parentNode.classList.remove('wide');
+    const k = kind(p), s = ST[k], d = daysTo(p.expires);
+    const L = [['Status', '<span class="badge ' + s.b + '">' + s.t + '</span>'], ['Completed', esc(p.completed)],
+      ['Expires', esc(p.expires) + (d !== null && (k === 'expired' || k === 'expiring') ? ' (' + (d < 0 ? (-d) + ' days ago' : 'in ' + d + ' days') + ')' : '')],
+      ['Source', p.manual ? esc(p.source) : 'HSI training record']];
+    if (p.noExpiry) L.splice(2, 1);
+    if (p.num) L.push(['Card / cert #', esc(p.num)]);
+    $('det').innerHTML = '<h4>' + esc(p.cert) + '</h4><div class="dl">' + L.map(x => '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('') + '</div>' +
+      '<p>' + (p.manual ? 'Entered manually by the Safety Manager from the issued card.' : 'Pulled live from your HSI training record.') + '</p>';
+    $('detm').classList.add('open');
+  };
+  document.querySelectorAll('.row[data-c]').forEach(r => {
+    const open = () => detail(on.find(p => p.cert === r.dataset.c));
+    r.onclick = open; r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
+  const tg = $('toggle');
+  tg.onclick = () => { const o = $('histwrap').classList.toggle('open'); tg.classList.toggle('on', o);
+    tg.title = (o ? 'Hide' : 'View') + ' all training'; if (o) { $('histwrap').scrollIntoView({behavior:'smooth'}); $('hq').focus({preventScroll:true}); } };
+  $('hq').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase(); let shown = 0;
+    $('hist').querySelectorAll('.hrow').forEach(r => { const m = r.textContent.toLowerCase().includes(q); r.style.display = m ? '' : 'none'; if (m) shown++; });
+    $('nores').style.display = shown ? 'none' : 'block';
+  });
+
+  $('foot').innerHTML = 'Live record · HSI data as of ' + esc(DATA.recordsAsOf || 'unknown') +
+    ' · Viewed ' + esc(DATA.viewedAt) + '<br>Questions about your records? Contact the Safety Manager. · ' + esc(DATA.version);
+
+  const d = new Date();
+  document.querySelectorAll('.printed').forEach(el => el.textContent = d.toLocaleDateString('en-US'));
+  if (window.qrcode && DATA.url) {
+    const q = qrcode(0, 'M'); q.addData(DATA.url); q.make();
+    const src = q.createDataURL(4, 1);
+    $('qr').innerHTML = '<img alt="QR" width="96" height="96" src="' + src + '">';
+    $('wqr').innerHTML = '<img alt="QR" src="' + src + '">';
+    $('qrbig').innerHTML = '<img alt="QR code" src="' + src + '">';
+  }
+  $('qrname').textContent = DATA.name;
+  window.showQR = open => $('qrm').classList.toggle('open', open);
+  window.printWallet = () => {
+    document.body.classList.add('wallet');
+    window.print();
+  };
+  window.addEventListener('afterprint', () => document.body.classList.remove('wallet'));
+  document.title = DATA.name + ' \u2014 CBPS Cert Card';
+  $('msg').style.display = 'none'; $('app').style.display = '';
+}
+
+(function load(){
+  const fail = t => { document.getElementById('msgtext').textContent = t; };
+  const token = new URLSearchParams(location.search).get('t') || '';
+  if (!token) return fail('Use the personal link or QR code you were sent to open your cert card.');
+  const api = window.CERT_CARDS_API + '?api=card&t=' + encodeURIComponent(token);
+  fetch(api, {redirect: 'follow', referrerPolicy: 'no-referrer'})
+    .then(r => r.json())
+    .then(j => {
+      if (!j || !j.ok) return fail('Card not found. Check your link or contact the Safety Manager.');
+      const d = j.card;
+      d.url = location.origin + location.pathname + '?t=' + encodeURIComponent(token); // QR always points at this page
+      render(d);
+    })
+    .catch(() => fail('Could not load your card right now. Check your connection and try again.'));
+})();
+</script>
+</body>
+</html>
