@@ -267,7 +267,7 @@ function render(DATA){
     const hrs = p.cert === 'OSHA 30' ? '30' : '10', gi = /general/i.test(ind);
     return '<div class="ocard"><div class="oc-top"><div class="oc-org"><img src="logo.png" alt="">CBPS<br>Training Record</div>' +
       (p.num ? '<div class="oc-num">' + esc(p.num) + '</div>' : '<div class="oc-num none">Certificate on file</div>') + '</div>' +
-      '<div class="oc-ack">Completed the OSHA Outreach Training Program:</div>' +
+      '<div class="oc-ack">' + (/outreach/i.test(p.source || '') ? 'Completed the OSHA Outreach Training Program:' : 'Completed OSHA training:') + '</div>' +
       '<div class="oc-band' + (gi ? ' gi' : hrs === '30' ? ' o30' : '') + '">' + hrs + '-hour ' + esc(gi ? 'General Industry' : 'Construction') + ' Safety and Health</div>' +
       '<div class="oc-to">Issued to:</div><div class="oc-name">' + esc(issued || DATA.name) + '</div>' +
       '<div class="oc-sig"><div>' + esc(tr) + '<small>Trainer Name</small></div><div>' + esc(p.completed) + '<small>Date of Issue</small></div></div></div>' +
