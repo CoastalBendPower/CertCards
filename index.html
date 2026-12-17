@@ -84,6 +84,10 @@
   .cv-lab{font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;margin-bottom:4px}
   .cv-box{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 6px 16px rgba(15,23,42,.18);border:1px solid var(--border)}
   .cv-box .wc{position:absolute;left:0;top:0;transform-origin:0 0;border:0!important}
+  @media(max-width:600px){
+    #cardm.open,#detm.open.full{padding:0;align-items:stretch}
+    #cardm .cbox,#detm.full .qrbox{max-width:none;width:100%;min-height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:18px 14px;box-shadow:none}
+  }
   .qrbox p{margin:6px 0 14px;color:var(--muted);font-size:13px}
   .btn{min-height:48px;border-radius:999px;border:1px solid rgba(18,63,115,.22);background:#fff;color:var(--blue-dark);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,.06)}
   .btn.primary{color:#fff;border-color:rgba(0,157,255,.35);background:linear-gradient(135deg,var(--navy0),var(--navy1));box-shadow:0 10px 24px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -273,8 +277,8 @@ function render(DATA){
       '<p class="oc-note">CBPS copy of your OSHA record, not the official DOL card.' + (p.num ? '' : ' DOL card not on file with Safety.') + '</p>';
   };
   const detail = p => {
-    if (/^OSHA (10|30)$/.test(p.cert) && p.manual) { $('det').innerHTML = oshaCard(p); $('det').parentNode.classList.add('wide'); $('detm').classList.add('open'); return; }
-    $('det').parentNode.classList.remove('wide');
+    if (/^OSHA (10|30)$/.test(p.cert) && p.manual) { $('det').innerHTML = oshaCard(p); $('det').parentNode.classList.add('wide'); $('detm').classList.add('open', 'full'); return; }
+    $('det').parentNode.classList.remove('wide'); $('detm').classList.remove('full');
     const k = kind(p), s = ST[k], d = daysTo(p.expires);
     const L = [['Status', '<span class="badge ' + s.b + '">' + s.t + '</span>'], ['Completed', esc(p.completed)],
       ['Expires', esc(p.expires) + (d !== null && (k === 'expired' || k === 'expiring') ? ' (' + (d < 0 ? (-d) + ' days ago' : 'in ' + d + ' days') + ')' : '')],
